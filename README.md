@@ -1,70 +1,104 @@
-# Getting Started with Create React App
+<h1 align="center">Invoice Sphere</h1>
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+<p align="center">
+  A full-stack invoice generation and billing management portal for small businesses, with secure login, client management and payment tracking.
+</p>
 
-## Available Scripts
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+</p>
 
-In the project directory, you can run:
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
+  <a href="#setup-and-run">Setup</a> •
+  <a href="#how-it-works">How it works</a>
+</p>
 
-### `npm start`
+## Overview
+Invoice Sphere helps small businesses create invoices, manage clients and track payments from one place. Each user registers, logs in securely and sees only their own data on a protected dashboard.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
+| Feature | Description |
+|---|---|
+| Multi-user accounts | Secure registration and login |
+| Protected dashboard | Only logged-in users can access their data |
+| Client management | Add, view, edit and delete clients |
+| Invoice generation | Create and manage invoices for clients |
+| Payment tracking | Record payments and see paid and pending invoices |
+| Responsive UI | Works on desktop and mobile screens |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
+- **Frontend:** React.js, HTML, CSS, JavaScript
+- **Backend:** Express.js (Node.js), PHP [say which parts use which, e.g. Express for auth and APIs, PHP for ...]
+- **Database:** MySQL (relational schema with CRUD operations)
 
-### `npm test`
+## Screenshots
+| Login | Dashboard | Invoice |
+|---|---|---|
+| ![login](screenshots/login.png) | ![dashboard](screenshots/dashboard.png) | ![invoice](screenshots/invoice.png) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## How it works
+1. A user registers and logs in.
+2. After login, the user reaches a protected dashboard.
+3. The user adds clients and creates invoices for them.
+4. Payments are recorded against invoices, and the dashboard shows the payment status.
 
-### `npm run build`
+## Database
+MySQL relational database with tables for [users, clients, invoices, payments]. Import the schema from `[database/schema.sql]` to create them.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Setup and Run
+```bash
+# 1. Clone the repository
+git clone https://github.com/Bhavana-p-tech/[repo-name].git
+cd [repo-name]
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 2. Database
+# Create a MySQL database and import [database/schema.sql]
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 3. Backend
+cd [backend-folder]
+npm install
+node [server-file].js
 
-### `npm run eject`
+# 4. Frontend
+cd [frontend-folder]
+npm install
+npm start
+```
+Then open `http://localhost:3000` in your browser.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Environment Variables
+Create a `.env` file in the backend folder (never commit it):
+```
+DB_HOST=localhost
+DB_USER=your_mysql_user
+DB_PASSWORD=your_mysql_password
+DB_NAME=[database-name]
+JWT_SECRET=[only if you use JWT]
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+<details>
+<summary>Project Structure</summary>
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+[repo-name]/
+├── [frontend-folder]/   # React app
+├── [backend-folder]/    # Express / PHP APIs
+├── database/            # SQL schema
+└── screenshots/
+```
+</details>
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Future Improvements
+- [e.g. download invoices as PDF]
+- [e.g. email invoices to clients]
+- [e.g. deploy the app online]
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Author
+**Bhavana P**
+[LinkedIn](https://linkedin.com/in/bhavana-p-dev) | [GitHub](https://github.com/Bhavana-p-tech)
