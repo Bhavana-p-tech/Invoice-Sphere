@@ -95,7 +95,6 @@ JWT_SECRET=[only if you use JWT]
 </details>
 
 ## Future Improvements
-- [e.g. download invoices as PDF]
 - [e.g. email invoices to clients]
 - [e.g. deploy the app online]
 
